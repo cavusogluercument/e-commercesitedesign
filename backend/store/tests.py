@@ -46,3 +46,24 @@ class OrderTests(TestCase):
         self.product.refresh_from_db()
         self.assertEqual(self.product.stock,3)
         self.assertEqual(Order.objects.count(),0)
+
+class StorefrontIntegrationTests(TestCase):
+    def test_pages(self):
+        for path in ("/","/product.html","/account/","/checkout/","/app.js","/style.css"):
+            response=self.client.get(path)
+            self.assertEqual(response.status_code,200,path)
+            response.close()
+    def test_private_endpoints(self):
+        for path in ("/api/profile/","/api/addresses/","/api/orders/"):
+            self.assertEqual(self.client.get(path).status_code,401,path)
+    def test_address_isolation(self):
+        from django.contrib.auth import get_user_model
+        from .models import Address
+        users=get_user_model()
+        owner=users.objects.create_user(username="owner")
+        other=users.objects.create_user(username="other")
+        address=Address.objects.create(user=owner,label="Ev",recipient="Demo",city="Ankara",district="Merkez",street="Demo")
+        self.client.force_login(other)
+        self.assertEqual(self.client.get("/api/addresses/").json()["results"],[])
+        self.assertEqual(self.client.delete(f"/api/addresses/{address.pk}/").status_code,404)
+        self.assertTrue(Address.objects.filter(pk=address.pk).exists())

@@ -53,3 +53,6 @@ urlpatterns += [
 ]
 
 urlpatterns += [path('checkout/', TemplateView.as_view(template_name='checkout.html'))]
+
+from .payments import payment_status
+urlpatterns += [path("api/payments/status/", payment_status)]

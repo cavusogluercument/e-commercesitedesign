@@ -30,3 +30,6 @@ urlpatterns += [path('account/', TemplateView.as_view(template_name='account.htm
 
 from . import profile
 urlpatterns += [path('api/profile/',profile.profile),path('api/addresses/',profile.addresses),path('api/addresses/<int:pk>/',profile.addresses)]
+
+from . import orders
+urlpatterns += [path('api/orders/',orders.orders)]

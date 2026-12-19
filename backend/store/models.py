@@ -38,3 +38,21 @@ class OrderItem(models.Model):
     name = models.CharField(max_length=250)
     quantity = models.PositiveIntegerField()
     unit_price = models.DecimalField(max_digits=10,decimal_places=2)
+
+class Payment(models.Model):
+    class Status(models.TextChoices):
+        PENDING = "pending", "Pending"
+        PAID = "paid", "Paid"
+        FAILED = "failed", "Failed"
+        REFUNDED = "refunded", "Refunded"
+    order = models.ForeignKey(Order, on_delete=models.PROTECT, related_name="payments")
+    reference = models.UUIDField(unique=True, editable=False, default=__import__("uuid").uuid4)
+    amount = models.DecimalField(max_digits=14, decimal_places=2)
+    currency = models.CharField(max_length=3, default="TRY")
+    provider = models.CharField(max_length=20, default="iyzico")
+    status = models.CharField(max_length=20, choices=Status.choices, default=Status.PENDING)
+    provider_payment_id = models.CharField(max_length=128, null=True, blank=True, unique=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+    class Meta:
+        constraints = [models.CheckConstraint(condition=models.Q(amount__gt=0), name="payment_positive_amount")]

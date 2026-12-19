@@ -24,3 +24,6 @@ urlpatterns = [path("admin/",admin.site.urls),path("api/health/",health),path("a
 
 from . import accounts
 urlpatterns += [path('api/account/', accounts.session), path('api/account/register/', accounts.register), path('api/account/login/', accounts.sign_in), path('api/account/logout/', accounts.sign_out)]
+
+from django.views.generic import TemplateView
+urlpatterns += [path('account/', TemplateView.as_view(template_name='account.html'))]

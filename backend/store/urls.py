@@ -1,5 +1,4 @@
-import json
-from pathlib import Path
+from .models import Product
 from django.contrib import admin
 from django.http import JsonResponse
 from django.urls import path
@@ -11,10 +10,14 @@ def health(request):
 
 @require_GET
 def catalog(request):
-    products = json.loads((Path(__file__).resolve().parents[2]/"products.json").read_text(encoding="utf-8"))
+    products = Product.objects.all().order_by("id")
     category = request.GET.get("category")
     if category:
-        products = [p for p in products if p["type"] == category]
-    return JsonResponse({"count":len(products),"results":products})
+        products = products.filter(type=category)
+    results = list(products.values())
+    for item in results:
+        item["price"] = float(item["price"])
+        item["oldPrice"] = float(item["oldPrice"])
+    return JsonResponse({"count":len(results),"results":results})
 
 urlpatterns = [path("admin/",admin.site.urls),path("api/health/",health),path("api/products/",catalog)]

@@ -1,0 +1,15 @@
+name: Storefront checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check app.js
+      - run: |
+          node -e "const fs=require('fs');const books=require('./products.json');const ids=new Set();for(const b of books){if(ids.has(b.id)||!b.name||!Number.isFinite(b.price)||b.price<0||!Number.isInteger(b.stock)||b.stock<0||!fs.existsSync(b.imgSource))throw Error('Invalid book '+b.id);ids.add(b.id)}if(!ids.size)throw Error('Empty catalog');console.log(ids.size+' books validated')"

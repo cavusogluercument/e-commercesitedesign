@@ -21,3 +21,6 @@ def catalog(request):
     return JsonResponse({"count":len(results),"results":results})
 
 urlpatterns = [path("admin/",admin.site.urls),path("api/health/",health),path("api/products/",catalog)]
+
+from . import accounts
+urlpatterns += [path('api/account/', accounts.session), path('api/account/register/', accounts.register), path('api/account/login/', accounts.sign_in), path('api/account/logout/', accounts.sign_out)]

@@ -84,3 +84,20 @@ class StorefrontIntegrationTests(TestCase):
         self.assertEqual(Product.objects.get(pk=99).stock,1)
         self.assertEqual(post("/api/account/logout/",{}).status_code,200)
         self.assertEqual(client.get("/api/orders/").status_code,401)
+
+
+from django.test import override_settings
+class PaymentReadinessTests(TestCase):
+    @override_settings(IYZICO_API_KEY="", IYZICO_SECRET_KEY="")
+    def test_unconfigured_provider(self):
+        data = self.client.get("/api/payments/status/").json()
+        self.assertFalse(data["credentials_configured"])
+        self.assertFalse(data["checkout_enabled"])
+        self.assertFalse(data["real_payments"])
+    @override_settings(IYZICO_API_KEY="test-key", IYZICO_SECRET_KEY="test-secret")
+    def test_credentials_never_exposed(self):
+        response = self.client.get("/api/payments/status/")
+        self.assertTrue(response.json()["credentials_configured"])
+        self.assertNotContains(response, "test-secret")
+        self.assertNotContains(response, "test-key")
+        self.assertFalse(response.json()["checkout_enabled"])

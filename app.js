@@ -19,7 +19,7 @@ for(const id of ["search","category","sort"])$(id).addEventListener(id==="search
 $("favorites").addEventListener("click",()=>{onlyFavorites=!onlyFavorites;$("favorites").setAttribute("aria-pressed",String(onlyFavorites));render()});
 $("cart-open").addEventListener("click",()=>$("cart").showModal());
 document.querySelectorAll("[data-close]").forEach(b=>b.addEventListener("click",()=>$(b.dataset.close).close()));
-$("checkout").disabled=true;$("checkout").addEventListener("click",()=>{if(!cart.size)return;cart.clear();renderCart();$("cart").close();notify("Demo sipariş oluşturuldu. Ödeme alınmadı.")});init();
+$("checkout").disabled=true;$("checkout").addEventListener("click",()=>{if(!cart.size)return;if(!backendCatalog){cart.clear();renderCart();$("cart").close();notify("Demo sipariş oluşturuldu. Ödeme alınmadı.");return}location.href="/checkout/"});init();
 document.querySelectorAll("[data-category]").forEach(b=>b.addEventListener("click",()=>{onlyFavorites=false;$("favorites").setAttribute("aria-pressed","false");$("category").value=b.dataset.category;render();$("catalog").scrollIntoView()}));
 
 function renderFeatured(){const list=[...books].sort((a,b)=>b.reviewCount-a.reviewCount).slice(0,4);$("featured-books").replaceChildren(...list.map(b=>{const card=button("",()=>detail(b),"featured-card");card.append(image(b),el("strong",b.name),el("span",b.author,"muted"),el("span",money(b.price),"price"));return card}))}

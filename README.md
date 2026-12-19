@@ -59,3 +59,7 @@ Run `node --check app.js` for syntax validation. Playwright smoke tests cover se
 Ercüment Çavuşoğlu · [GitHub](https://github.com/cavusogluercument)
 
 Educational demonstration. Prices and inventory are sample data.
+
+## Multi-department catalog
+
+The demo now contains 40 products across books, stationery, music, games and technology. Non-book items are fictional examples with shared category illustrations, not real offers. Dedicated product pages use `product.html?id=1` style URLs and share the local browser cart with the storefront. No account authentication, payment processing or server-side order storage is provided.

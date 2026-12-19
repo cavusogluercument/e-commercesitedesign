@@ -1,4 +1,4 @@
-let bookList = [],
+let allBooks = [], bookList = [],
   basketList = [];
 
 toastr.options = {
@@ -24,13 +24,12 @@ const toggleModal = () => {
   basketModalEl.classList.toggle("active");
 };
 
-const getBooks = () => {
-  fetch("./products.json")
-    .then((res) => res.json())
-    .then((books) => (bookList = books));
+const getBooks = async () => {
+  const response = await fetch("./products.json");
+  if (!response.ok) throw new Error("Catalog unavailable");
+  allBooks = await response.json();
+  bookList = [...allBooks];
 };
-
-getBooks();
 
 const createBookStars = (starRate) => {
   let starRateHtml = "";
@@ -122,16 +121,16 @@ const filterBooks = (filterEl) => {
   document.querySelector(".filter .active").classList.remove("active");
   filterEl.classList.add("active");
   let bookType = filterEl.dataset.type;
-  getBooks();
+  bookList = [...allBooks];
   if (bookType != "ALL")
     bookList = bookList.filter((book) => book.type == bookType);
   createBookItemsHtml();
 };
 const listBasketItems = () => {
-  localStorage.setItem("basketList", JSON.stringify(basketList));
+  try { localStorage.setItem("basketList", JSON.stringify(basketList)); } catch { /* storage unavailable */ }
   const basketListEl = document.querySelector(".basket__list");
   const basketCountEl = document.querySelector(".basket__count");
-  basketCountEl.innerHTML = basketList.length > 0 ? basketList.length : null;
+  basketCountEl.innerHTML = basketList.reduce((sum, item) => sum + item.quantity, 0) || '';
   const totalPriceEl = document.querySelector(".total__price");
 
   let basketListHtml = "";
@@ -165,8 +164,8 @@ const listBasketItems = () => {
 };
 
 const addBookToBasket = (bookId) => {
-  let findedBook = bookList.find((book) => book.id == bookId);
-  if (findedBook) {
+  let findedBook = allBooks.find((book) => book.id == bookId);
+  if (findedBook && findedBook.stock > 0) {
     const basketAlreadyIndex = basketList.findIndex(
       (basket) => basket.product.id == bookId
     );
@@ -225,12 +224,22 @@ const increaseItemToBasket = (bookId) => {
   }
 };
 
-if (localStorage.getItem("basketList")) {
-  basketList = JSON.parse(localStorage.getItem("basketList"));
-  listBasketItems();
+async function init() {
+  try {
+    await getBooks();
+    try {
+      const saved = JSON.parse(localStorage.getItem("basketList") || "[]");
+      if (Array.isArray(saved)) basketList = saved.flatMap(item => {
+        const product = allBooks.find(book => book.id === item?.product?.id);
+        const quantity = Math.min(product?.stock || 0, Math.floor(Number(item?.quantity)));
+        return product && quantity > 0 ? [{product, quantity}] : [];
+      });
+    } catch { basketList = []; }
+    createBookItemsHtml();
+    createBookTypesHtml();
+    listBasketItems();
+  } catch {
+    document.querySelector(".book__list").textContent = "Kitaplar yüklenemedi. Sayfayı yenileyin.";
+  }
 }
-
-setTimeout(() => {
-  createBookItemsHtml();
-  createBookTypesHtml();
-}, 100);
+init();

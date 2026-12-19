@@ -67,3 +67,20 @@ class StorefrontIntegrationTests(TestCase):
         self.assertEqual(self.client.get("/api/addresses/").json()["results"],[])
         self.assertEqual(self.client.delete(f"/api/addresses/{address.pk}/").status_code,404)
         self.assertTrue(Address.objects.filter(pk=address.pk).exists())
+
+    def test_customer_journey(self):
+        from django.test import Client
+        client=Client(enforce_csrf_checks=True)
+        client.get("/api/account/")
+        def post(path,data):
+            return client.post(path,data,content_type="application/json",HTTP_X_CSRFTOKEN=client.cookies["csrftoken"].value)
+        self.assertEqual(post("/api/account/register/",{"username":"journey_customer","password":"Example!Journey7284"}).status_code,201)
+        address=post("/api/addresses/",{"label":"Ev","recipient":"Demo Customer","city":"Ankara","district":"Merkez","street":"Demo street","postal_code":"06000"})
+        self.assertEqual(address.status_code,201)
+        Product.objects.create(id=99,name="Demo item",type="TECH",price=125,stock=2,imgSource="demo.svg")
+        order=post("/api/orders/",{"address_id":address.json()["id"],"items":[{"id":99,"quantity":1}]})
+        self.assertEqual(order.status_code,201)
+        self.assertEqual(client.get("/api/orders/").json()["results"][0]["id"],order.json()["id"])
+        self.assertEqual(Product.objects.get(pk=99).stock,1)
+        self.assertEqual(post("/api/account/logout/",{}).status_code,200)
+        self.assertEqual(client.get("/api/orders/").status_code,401)

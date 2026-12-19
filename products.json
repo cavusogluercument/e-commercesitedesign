@@ -158,7 +158,7 @@
   {
     "id": 100,
     "name": "Çizgili A5 Defter",
-    "author": "Kitaplık Studio",
+    "author": "E&C Studio",
     "price": 129,
     "oldPrice": 159,
     "description": "Örnek ürün; yalnızca mağaza demosu için oluşturulmuştur.",
@@ -171,7 +171,7 @@
   {
     "id": 101,
     "name": "Klasik Müzik Seçkisi CD",
-    "author": "Kitaplık Music",
+    "author": "E&C Music",
     "price": 249,
     "oldPrice": 299,
     "description": "Örnek ürün; yalnızca mağaza demosu için oluşturulmuştur.",
@@ -184,7 +184,7 @@
   {
     "id": 102,
     "name": "Ahşap Satranç Seti",
-    "author": "Kitaplık Play",
+    "author": "E&C Play",
     "price": 499,
     "oldPrice": 599,
     "description": "Örnek ürün; yalnızca mağaza demosu için oluşturulmuştur.",
@@ -197,7 +197,7 @@
   {
     "id": 103,
     "name": "Kablosuz Kulaklık",
-    "author": "Kitaplık Tech",
+    "author": "E&C Tech",
     "price": 799,
     "oldPrice": 999,
     "description": "Örnek ürün; yalnızca mağaza demosu için oluşturulmuştur.",
@@ -210,7 +210,7 @@
   {
     "id": 200,
     "name": "Spiral Çizim Defteri",
-    "author": "Kitaplık Studio",
+    "author": "E&C Studio",
     "price": 99,
     "oldPrice": 149,
     "description": "Temsili katalog ürünü. Gerçek satışa sunulmamaktadır.",
@@ -223,7 +223,7 @@
   {
     "id": 201,
     "name": "Pastel Kalem Seti",
-    "author": "Kitaplık Studio",
+    "author": "E&C Studio",
     "price": 164,
     "oldPrice": 214,
     "description": "Temsili katalog ürünü. Gerçek satışa sunulmamaktadır.",
@@ -236,7 +236,7 @@
   {
     "id": 202,
     "name": "Haftalık Planlayıcı",
-    "author": "Kitaplık Studio",
+    "author": "E&C Studio",
     "price": 229,
     "oldPrice": 279,
     "description": "Temsili katalog ürünü. Gerçek satışa sunulmamaktadır.",
@@ -249,7 +249,7 @@
   {
     "id": 203,
     "name": "Minimal Kalemlik",
-    "author": "Kitaplık Studio",
+    "author": "E&C Studio",
     "price": 294,
     "oldPrice": 344,
     "description": "Temsili katalog ürünü. Gerçek satışa sunulmamaktadır.",
@@ -262,7 +262,7 @@
   {
     "id": 204,
     "name": "A5 Noktalı Defter",
-    "author": "Kitaplık Studio",
+    "author": "E&C Studio",
     "price": 359,
     "oldPrice": 409,
     "description": "Temsili katalog ürünü. Gerçek satışa sunulmamaktadır.",
@@ -275,7 +275,7 @@
   {
     "id": 205,
     "name": "Renkli Not Kağıtları",
-    "author": "Kitaplık Studio",
+    "author": "E&C Studio",
     "price": 424,
     "oldPrice": 474,
     "description": "Temsili katalog ürünü. Gerçek satışa sunulmamaktadır.",
@@ -288,7 +288,7 @@
   {
     "id": 206,
     "name": "Caz Seçkisi CD",
-    "author": "Kitaplık Music",
+    "author": "E&C Music",
     "price": 99,
     "oldPrice": 149,
     "description": "Temsili katalog ürünü. Gerçek satışa sunulmamaktadır.",
@@ -301,7 +301,7 @@
   {
     "id": 207,
     "name": "Akustik Müzik CD",
-    "author": "Kitaplık Music",
+    "author": "E&C Music",
     "price": 164,
     "oldPrice": 214,
     "description": "Temsili katalog ürünü. Gerçek satışa sunulmamaktadır.",
@@ -314,7 +314,7 @@
   {
     "id": 208,
     "name": "Piyano Klasikleri CD",
-    "author": "Kitaplık Music",
+    "author": "E&C Music",
     "price": 229,
     "oldPrice": 279,
     "description": "Temsili katalog ürünü. Gerçek satışa sunulmamaktadır.",
@@ -327,7 +327,7 @@
   {
     "id": 209,
     "name": "Plak Temizleme Seti",
-    "author": "Kitaplık Music",
+    "author": "E&C Music",
     "price": 294,
     "oldPrice": 344,
     "description": "Temsili katalog ürünü. Gerçek satışa sunulmamaktadır.",
@@ -340,7 +340,7 @@
   {
     "id": 210,
     "name": "Gitar Pena Seti",
-    "author": "Kitaplık Music",
+    "author": "E&C Music",
     "price": 359,
     "oldPrice": 409,
     "description": "Temsili katalog ürünü. Gerçek satışa sunulmamaktadır.",
@@ -353,7 +353,7 @@
   {
     "id": 211,
     "name": "Müzik Nota Defteri",
-    "author": "Kitaplık Music",
+    "author": "E&C Music",
     "price": 424,
     "oldPrice": 474,
     "description": "Temsili katalog ürünü. Gerçek satışa sunulmamaktadır.",
@@ -366,7 +366,7 @@
   {
     "id": 212,
     "name": "1000 Parça Puzzle",
-    "author": "Kitaplık Play",
+    "author": "E&C Play",
     "price": 99,
     "oldPrice": 149,
     "description": "Temsili katalog ürünü. Gerçek satışa sunulmamaktadır.",
@@ -379,7 +379,7 @@
   {
     "id": 213,
     "name": "Ahşap Denge Oyunu",
-    "author": "Kitaplık Play",
+    "author": "E&C Play",
     "price": 164,
     "oldPrice": 214,
     "description": "Temsili katalog ürünü. Gerçek satışa sunulmamaktadır.",
@@ -392,7 +392,7 @@
   {
     "id": 214,
     "name": "Kelime Oyunu",
-    "author": "Kitaplık Play",
+    "author": "E&C Play",
     "price": 229,
     "oldPrice": 279,
     "description": "Temsili katalog ürünü. Gerçek satışa sunulmamaktadır.",
@@ -405,7 +405,7 @@
   {
     "id": 215,
     "name": "Strateji Kartları",
-    "author": "Kitaplık Play",
+    "author": "E&C Play",
     "price": 294,
     "oldPrice": 344,
     "description": "Temsili katalog ürünü. Gerçek satışa sunulmamaktadır.",
@@ -418,7 +418,7 @@
   {
     "id": 216,
     "name": "Masaüstü Bowling",
-    "author": "Kitaplık Play",
+    "author": "E&C Play",
     "price": 359,
     "oldPrice": 409,
     "description": "Temsili katalog ürünü. Gerçek satışa sunulmamaktadır.",
@@ -431,7 +431,7 @@
   {
     "id": 217,
     "name": "Hafıza Kartları",
-    "author": "Kitaplık Play",
+    "author": "E&C Play",
     "price": 424,
     "oldPrice": 474,
     "description": "Temsili katalog ürünü. Gerçek satışa sunulmamaktadır.",
@@ -444,7 +444,7 @@
   {
     "id": 218,
     "name": "USB-C Şarj Kablosu",
-    "author": "Kitaplık Tech",
+    "author": "E&C Tech",
     "price": 249,
     "oldPrice": 299,
     "description": "Temsili katalog ürünü. Gerçek satışa sunulmamaktadır.",
@@ -457,7 +457,7 @@
   {
     "id": 219,
     "name": "Bluetooth Hoparlör",
-    "author": "Kitaplık Tech",
+    "author": "E&C Tech",
     "price": 314,
     "oldPrice": 364,
     "description": "Temsili katalog ürünü. Gerçek satışa sunulmamaktadır.",
@@ -470,7 +470,7 @@
   {
     "id": 220,
     "name": "Kablosuz Fare",
-    "author": "Kitaplık Tech",
+    "author": "E&C Tech",
     "price": 379,
     "oldPrice": 429,
     "description": "Temsili katalog ürünü. Gerçek satışa sunulmamaktadır.",
@@ -483,7 +483,7 @@
   {
     "id": 221,
     "name": "Tablet Standı",
-    "author": "Kitaplık Tech",
+    "author": "E&C Tech",
     "price": 444,
     "oldPrice": 494,
     "description": "Temsili katalog ürünü. Gerçek satışa sunulmamaktadır.",
@@ -496,7 +496,7 @@
   {
     "id": 222,
     "name": "Telefon Tutucu",
-    "author": "Kitaplık Tech",
+    "author": "E&C Tech",
     "price": 509,
     "oldPrice": 559,
     "description": "Temsili katalog ürünü. Gerçek satışa sunulmamaktadır.",
@@ -509,7 +509,7 @@
   {
     "id": 223,
     "name": "Kablolu Kulaklık",
-    "author": "Kitaplık Tech",
+    "author": "E&C Tech",
     "price": 574,
     "oldPrice": 624,
     "description": "Temsili katalog ürünü. Gerçek satışa sunulmamaktadır.",

@@ -1,0 +1,16 @@
+name: Django backend checks
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r backend/requirements.txt
+      - run: python backend/manage.py makemigrations store
+      - run: python backend/manage.py migrate
+      - run: python backend/manage.py import_catalog
+      - run: python backend/manage.py check
+      - run: python backend/manage.py test store

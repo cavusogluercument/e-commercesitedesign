@@ -19,3 +19,8 @@ AUTH_PASSWORD_VALIDATORS = [{"NAME":"django.contrib.auth.password_validation."+n
 
 if os.environ.get("POSTGRES_HOST"):
     DATABASES = {"default":{"ENGINE":"django.db.backends.postgresql","HOST":os.environ["POSTGRES_HOST"],"PORT":os.environ.get("POSTGRES_PORT","5432"),"NAME":os.environ["POSTGRES_DB"],"USER":os.environ["POSTGRES_USER"],"PASSWORD":os.environ["POSTGRES_PASSWORD"]}}
+
+# Sandbox only; never expose provider credentials to the browser.
+IYZICO_API_KEY = os.environ.get("IYZICO_API_KEY", "")
+IYZICO_SECRET_KEY = os.environ.get("IYZICO_SECRET_KEY", "")
+IYZICO_BASE_URL = "https://sandbox-api.iyzipay.com"

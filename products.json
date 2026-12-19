@@ -90,7 +90,6 @@
     "imgSource": "./assets/images/books/kumarbaz.jpg",
     "type": "NOVEL"
   },
-
   {
     "id": 8,
     "name": "Utangaç Ayı Monti",
@@ -155,5 +154,57 @@
     "stock": 143,
     "imgSource": "./assets/images/books/savas-ve-baris.jpg",
     "type": "NOVEL"
+  },
+  {
+    "id": 100,
+    "name": "Çizgili A5 Defter",
+    "author": "Kitaplık Studio",
+    "price": 129,
+    "oldPrice": 159,
+    "description": "Örnek ürün; yalnızca mağaza demosu için oluşturulmuştur.",
+    "starRate": 0,
+    "reviewCount": 0,
+    "stock": 20,
+    "imgSource": "./assets/images/demo-stationery.svg",
+    "type": "STATIONERY"
+  },
+  {
+    "id": 101,
+    "name": "Klasik Müzik Seçkisi CD",
+    "author": "Kitaplık Music",
+    "price": 249,
+    "oldPrice": 299,
+    "description": "Örnek ürün; yalnızca mağaza demosu için oluşturulmuştur.",
+    "starRate": 0,
+    "reviewCount": 0,
+    "stock": 20,
+    "imgSource": "./assets/images/demo-music.svg",
+    "type": "MUSIC"
+  },
+  {
+    "id": 102,
+    "name": "Ahşap Satranç Seti",
+    "author": "Kitaplık Play",
+    "price": 499,
+    "oldPrice": 599,
+    "description": "Örnek ürün; yalnızca mağaza demosu için oluşturulmuştur.",
+    "starRate": 0,
+    "reviewCount": 0,
+    "stock": 20,
+    "imgSource": "./assets/images/demo-games.svg",
+    "type": "GAMES"
+  },
+  {
+    "id": 103,
+    "name": "Kablosuz Kulaklık",
+    "author": "Kitaplık Tech",
+    "price": 799,
+    "oldPrice": 999,
+    "description": "Örnek ürün; yalnızca mağaza demosu için oluşturulmuştur.",
+    "starRate": 0,
+    "reviewCount": 0,
+    "stock": 20,
+    "imgSource": "./assets/images/demo-tech.svg",
+    "type": "TECH"
   }
 ]

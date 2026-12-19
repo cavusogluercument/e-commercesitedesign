@@ -33,3 +33,21 @@ urlpatterns += [path('api/profile/',profile.profile),path('api/addresses/',profi
 
 from . import orders
 urlpatterns += [path('api/orders/',orders.orders)]
+
+from pathlib import Path
+from django.http import FileResponse, Http404
+from django.views.static import serve
+ROOT = Path(__file__).resolve().parents[2]
+def storefront(request, filename="index.html"):
+    if filename not in {"index.html","product.html","app.js","product.js","style.css"}:
+        raise Http404()
+    return FileResponse((ROOT/filename).open("rb"))
+urlpatterns += [
+    path("",storefront),
+    path("index.html",storefront),
+    path("product.html",storefront,{"filename":"product.html"}),
+    path("app.js",storefront,{"filename":"app.js"}),
+    path("product.js",storefront,{"filename":"product.js"}),
+    path("style.css",storefront,{"filename":"style.css"}),
+    path("assets/<path:path>",serve,{"document_root":ROOT/"assets"}),
+]

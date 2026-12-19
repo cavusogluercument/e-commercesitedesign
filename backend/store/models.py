@@ -13,3 +13,15 @@ class Product(models.Model):
     imgSource = models.CharField(max_length=500)
     def __str__(self):
         return self.name
+
+from django.conf import settings
+class Address(models.Model):
+    user = models.ForeignKey(settings.AUTH_USER_MODEL,on_delete=models.CASCADE,related_name="addresses")
+    label = models.CharField(max_length=60)
+    recipient = models.CharField(max_length=120)
+    city = models.CharField(max_length=80)
+    district = models.CharField(max_length=80)
+    street = models.CharField(max_length=300)
+    postal_code = models.CharField(max_length=10,blank=True)
+    def __str__(self):
+        return self.label

@@ -14,3 +14,34 @@ jobs:
       - run: python backend/manage.py import_catalog
       - run: python backend/manage.py check
       - run: python backend/manage.py test store
+  postgres:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_DB: ec
+          POSTGRES_USER: ec
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U ec -d ec"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 12
+    env:
+      POSTGRES_HOST: localhost
+      POSTGRES_DB: ec
+      POSTGRES_USER: ec
+      POSTGRES_PASSWORD: postgres
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r backend/requirements.txt
+      - run: python backend/manage.py makemigrations store
+      - run: python backend/manage.py migrate
+      - run: python backend/manage.py import_catalog
+      - run: python backend/manage.py test store

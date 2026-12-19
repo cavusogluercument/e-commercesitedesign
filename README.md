@@ -1,4 +1,4 @@
-# Kitaplık — Modern Bookstore
+# E&C — Modern Bookstore
 
 A responsive Turkish-language bookstore storefront built with HTML, CSS and vanilla JavaScript.
 
@@ -11,7 +11,7 @@ A responsive Turkish-language bookstore storefront built with HTML, CSS and vani
 
 ## Retail-inspired storefront
 
-Kitaplık uses an original blue-and-white visual identity inspired by modern book retailers. The storefront includes a rotating campaign banner with pause controls, popular books ranked by review count, category navigation, calculated discount badges, a maximum-price filter and detailed product dialogs.
+E&C uses an original blue-and-white visual identity inspired by modern book retailers. The storefront includes a rotating campaign banner with pause controls, popular books ranked by review count, category navigation, calculated discount badges, a maximum-price filter and detailed product dialogs.
 
 ## Features
 

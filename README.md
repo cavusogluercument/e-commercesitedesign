@@ -62,4 +62,7 @@ Educational demonstration. Prices and inventory are sample data.
 
 ## Multi-department catalog
 
-The demo now contains 40 products across books, stationery, music, games and technology. Non-book items are fictional examples with shared category illustrations, not real offers. Dedicated product pages use `product.html?id=1` style URLs and share the local browser cart with the storefront. No account authentication, payment processing or server-side order storage is provided.
+The demo now contains 100 products across books, stationery, music, games and technology. Non-book items are fictional examples with shared category illustrations, not real offers. Dedicated product pages use `product.html?id=1` style URLs and share the local browser cart with the storefront. No account authentication, payment processing or server-side order storage is provided.
+
+### Expanded demo catalog
+100 entries: 12 books and 22 entries each in stationery, music, games and technology. Non-book images remain category placeholders; prices and inventory are illustrative.

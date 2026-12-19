@@ -1,68 +1,85 @@
-# E&C — Modern Bookstore
+# E&C | Culture, Art & Technology
 
-A responsive Turkish-language bookstore storefront built with HTML, CSS and vanilla JavaScript.
+A Turkish-language, multi-department e-commerce portfolio project by **Ercüment Çavuşoğlu**.
 
 [![Storefront checks](https://github.com/cavusogluercument/e-commercesitedesign/actions/workflows/ci.yml/badge.svg)](https://github.com/cavusogluercument/e-commercesitedesign/actions/workflows/ci.yml)
-[![Browser smoke tests](https://github.com/cavusogluercument/e-commercesitedesign/actions/workflows/browser.yml/badge.svg)](https://github.com/cavusogluercument/e-commercesitedesign/actions/workflows/browser.yml)
+[![Browser tests](https://github.com/cavusogluercument/e-commercesitedesign/actions/workflows/browser.yml/badge.svg)](https://github.com/cavusogluercument/e-commercesitedesign/actions/workflows/browser.yml)
+[![Backend checks](https://github.com/cavusogluercument/e-commercesitedesign/actions/workflows/backend.yml/badge.svg)](https://github.com/cavusogluercument/e-commercesitedesign/actions/workflows/backend.yml)
 
-**Live demo:** https://cavusogluercument.github.io/e-commercesitedesign/
-
-**Browser screenshots:** [Download the screenshot artifact from the successful run](https://github.com/cavusogluercument/e-commercesitedesign/actions/runs/50505685543).
-
-## Retail-inspired storefront
-
-E&C uses an original blue-and-white visual identity inspired by modern book retailers. The storefront includes a rotating campaign banner with pause controls, popular books ranked by review count, category navigation, calculated discount badges, a maximum-price filter and detailed product dialogs.
+**[Live static demo](https://cavusogluercument.github.io/e-commercesitedesign/)** · **[Browser screenshot artifacts](https://github.com/cavusogluercument/e-commercesitedesign/actions/runs/50508092249)**
 
 ## Features
+- Responsive retail storefront, campaign carousel, category navigation, search, filters, discounts and progressive catalog rendering.
+- 100 catalog entries: 12 books and 22 each in stationery, music, games and technology.
+- Product detail pages, browser-persistent favorites and cart.
+- Django session authentication, profile and delivery address APIs.
+- Demo checkout with server-calculated prices, transactional stock updates and order history API.
+- Django administration for products, inventory and orders.
 
-- Search by book title or author, category filtering and price/rating sorting.
-- Product details, favorites and persistent shopping cart.
-- Stock-aware quantity controls and Turkish lira formatting.
-- Responsive layout and native accessible dialogs.
-- Simulated checkout; no real payments or backend.
+## Architecture
+```mermaid
+flowchart TD
+ A[HTML CSS JavaScript] --> B[Django API]
+ B --> C[(SQLite or PostgreSQL)]
+ B --> D[Django Admin]
+ A --> E[Static JSON fallback]
+```
 
-## Run locally
-
+## Quick start: static demo
 ```bash
 git clone https://github.com/cavusogluercument/e-commercesitedesign.git
 cd e-commercesitedesign
 python -m http.server 8000
 ```
+Open http://localhost:8000. Static mode does not create server-side accounts or orders.
 
-Open http://localhost:8000. An HTTP server is required to load the JSON catalog.
-
-## Browser testing
-
+## Full-stack local development
 ```bash
+python -m pip install -r backend/requirements.txt
+python backend/manage.py makemigrations store
+python backend/manage.py migrate
+python backend/manage.py import_catalog
+python backend/manage.py createsuperuser
+python backend/manage.py runserver
+```
+Use http://localhost:8000/ for the store, /account/ for accounts and /admin/ for administration.
+
+## Docker development
+Copy .env.example to .env and replace both example values with unique local secrets. Do not commit .env.
+```bash
+docker compose up --build -d
+docker compose exec web python backend/manage.py import_catalog
+docker compose exec web python backend/manage.py createsuperuser
+```
+The Compose stack uses PostgreSQL 16 and a persistent database volume. Docker execution is not yet verified. Catalog import is intended for demo initialization; reimporting can overwrite stock.
+
+## API
+| Method | Path | Purpose |
+|---|---|---|
+| GET | /api/health/ | Health |
+| GET | /api/products/ | Catalog |
+| GET | /api/account/ | Session and CSRF cookie |
+| POST | /api/account/register/ | Register |
+| POST | /api/account/login/ | Login |
+| POST | /api/account/logout/ | Logout |
+| GET, PATCH | /api/profile/ | Profile |
+| GET, POST | /api/addresses/ | Addresses |
+| PATCH, DELETE | /api/addresses/{id}/ | Address management |
+| GET, POST | /api/orders/ | Order history and demo checkout |
+
+Authenticated mutations require session cookies and CSRF protection.
+
+## Tests and screenshots
+```bash
+python backend/manage.py test store
 npm install --no-save playwright
 npx playwright install chromium
-# Start the local HTTP server in a separate terminal
 node tests/browser.cjs
 ```
+Run the browser suite with a static HTTP server on port 8000. It captures desktop, mobile and cart screenshots in screenshots/. See the linked Actions run for real screenshots.
 
-Screenshots are generated in `screenshots/`. Current workflow artifacts are available under the Actions tab.
-
-## Structure
-
-- `index.html` — storefront markup
-- `style.css` — responsive design
-- `app.js` — catalog and shopping interactions
-- `products.json` — sample book data
-- `assets/images/books/` — existing cover images
-
-## Validation
-
-Run `node --check app.js` for syntax validation. Playwright smoke tests cover search, details, favorites, cart persistence, simulated checkout and mobile overflow. The browser workflow also captures desktop, mobile and cart screenshots as an artifact.
+## Limitations
+Educational demonstration only. No real payments, shipping or production deployment. Non-book products are fictional and use shared category illustrations. Profile and order-history UI remain incomplete. Docker and the complete authenticated browser checkout still require verification. Migrations are generated during local setup.
 
 ## Author
-
-Ercüment Çavuşoğlu · [GitHub](https://github.com/cavusogluercument)
-
-Educational demonstration. Prices and inventory are sample data.
-
-## Multi-department catalog
-
-The demo now contains 100 products across books, stationery, music, games and technology. Non-book items are fictional examples with shared category illustrations, not real offers. Dedicated product pages use `product.html?id=1` style URLs and share the local browser cart with the storefront. No account authentication, payment processing or server-side order storage is provided.
-
-### Expanded demo catalog
-100 entries: 12 books and 22 entries each in stationery, music, games and technology. Non-book images remain category placeholders; prices and inventory are illustrative.
+[Ercüment Çavuşoğlu](https://github.com/cavusogluercument)

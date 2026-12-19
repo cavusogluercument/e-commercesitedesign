@@ -20,3 +20,4 @@ $("favorites").addEventListener("click",()=>{onlyFavorites=!onlyFavorites;$("fav
 $("cart-open").addEventListener("click",()=>$("cart").showModal());
 document.querySelectorAll("[data-close]").forEach(b=>b.addEventListener("click",()=>$(b.dataset.close).close()));
 $("checkout").disabled=true;$("checkout").addEventListener("click",()=>{if(!cart.size)return;cart.clear();renderCart();$("cart").close();notify("Demo sipariş oluşturuldu. Ödeme alınmadı.")});init();
+document.querySelectorAll("[data-category]").forEach(b=>b.addEventListener("click",()=>{onlyFavorites=false;$("favorites").setAttribute("aria-pressed","false");$("category").value=b.dataset.category;render();$("catalog").scrollIntoView()}));

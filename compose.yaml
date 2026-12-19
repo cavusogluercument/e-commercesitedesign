@@ -18,6 +18,8 @@ services:
       - "127.0.0.1:8000:8000"
     environment:
       DJANGO_DEBUG: "1"
+      IYZICO_API_KEY: ${IYZICO_API_KEY:-}
+      IYZICO_SECRET_KEY: ${IYZICO_SECRET_KEY:-}
       DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:?Set DJANGO_SECRET_KEY in .env}
       POSTGRES_HOST: db
       POSTGRES_DB: ec

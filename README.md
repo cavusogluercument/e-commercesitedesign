@@ -2,6 +2,13 @@
 
 A responsive Turkish-language bookstore storefront built with HTML, CSS and vanilla JavaScript.
 
+[![Storefront checks](https://github.com/cavusogluercument/e-commercesitedesign/actions/workflows/ci.yml/badge.svg)](https://github.com/cavusogluercument/e-commercesitedesign/actions/workflows/ci.yml)
+[![Browser smoke tests](https://github.com/cavusogluercument/e-commercesitedesign/actions/workflows/browser.yml/badge.svg)](https://github.com/cavusogluercument/e-commercesitedesign/actions/workflows/browser.yml)
+
+**Live demo:** https://cavusogluercument.github.io/e-commercesitedesign/
+
+**Browser screenshots:** [Download the screenshot artifact from the successful run](https://github.com/cavusogluercument/e-commercesitedesign/actions/runs/50505685543).
+
 ## Features
 
 - Search by book title or author, category filtering and price/rating sorting.
@@ -30,7 +37,7 @@ Open http://localhost:8000. An HTTP server is required to load the JSON catalog.
 
 ## Validation
 
-Run `node --check app.js` for syntax validation. Browser interaction testing is recommended before deployment.
+Run `node --check app.js` for syntax validation. Playwright smoke tests cover search, details, favorites, cart persistence, simulated checkout and mobile overflow. The browser workflow also captures desktop, mobile and cart screenshots as an artifact.
 
 ## Author
 

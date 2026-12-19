@@ -78,6 +78,9 @@ node tests/browser.cjs
 ```
 Run the browser suite with a static HTTP server on port 8000. It captures desktop, mobile and cart screenshots in screenshots/. See the linked Actions run for real screenshots.
 
+## Full-stack browser test
+The CI browser workflow also starts Django and runs `node tests/checkout.cjs` to exercise registration, product selection, delivery address, demo order and account history. This suite is newly added and its full result is pending verification.
+
 ## Limitations
 Educational demonstration only. No real payments, shipping or production deployment. Non-book products are fictional and use shared category illustrations. Profile editing UI remains incomplete; account page includes order history. Docker and the complete authenticated browser checkout still require verification. Migrations are generated during local setup.
 

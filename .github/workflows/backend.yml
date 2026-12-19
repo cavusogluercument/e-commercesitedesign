@@ -45,3 +45,24 @@ jobs:
       - run: python backend/manage.py migrate
       - run: python backend/manage.py import_catalog
       - run: python backend/manage.py test store
+  compose:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare isolated development environment
+        run: |
+          printf 'POSTGRES_PASSWORD=%s\nDJANGO_SECRET_KEY=%s\n' "$(openssl rand -hex 24)" "$(openssl rand -hex 32)" > .env
+      - run: docker compose up --build -d
+      - name: Wait for application
+        run: |
+          for i in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:8000/api/health/; then exit 0; fi
+            sleep 2
+          done
+          exit 1
+      - run: docker compose exec -T web python backend/manage.py import_catalog
+      - run: docker compose exec -T web python backend/manage.py test store
+      - run: docker compose logs
+        if: failure()
+      - run: docker compose down -v
+        if: always()

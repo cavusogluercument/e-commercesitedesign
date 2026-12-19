@@ -51,3 +51,5 @@ urlpatterns += [
     path("style.css",storefront,{"filename":"style.css"}),
     path("assets/<path:path>",serve,{"document_root":ROOT/"assets"}),
 ]
+
+urlpatterns += [path('checkout/', TemplateView.as_view(template_name='checkout.html'))]

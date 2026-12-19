@@ -23,3 +23,26 @@ class AccountTests(TestCase):
         from django.test import Client
         client=Client(enforce_csrf_checks=True)
         self.assertEqual(client.post("/api/account/logout/").status_code,403)
+
+class OrderTests(TestCase):
+    def setUp(self):
+        from django.contrib.auth import get_user_model
+        from .models import Address
+        self.user=get_user_model().objects.create_user(username="buyer",password="Demo!pass482")
+        self.client.force_login(self.user)
+        self.address=Address.objects.create(user=self.user,label="Ev",recipient="Demo",city="Ankara",district="Merkez",street="Demo")
+        self.product=Product.objects.create(id=12,name="Demo",type="TECH",price=25,stock=3,imgSource="demo.svg")
+    def checkout(self,quantity):
+        return self.client.post("/api/orders/",{"address_id":self.address.pk,"items":[{"id":12,"quantity":quantity}]},content_type="application/json")
+    def test_checkout(self):
+        response=self.checkout(2)
+        self.assertEqual(response.status_code,201)
+        self.assertEqual(response.json()["total"],"50.00")
+        self.product.refresh_from_db()
+        self.assertEqual(self.product.stock,1)
+    def test_insufficient_stock(self):
+        from .models import Order
+        self.assertEqual(self.checkout(4).status_code,400)
+        self.product.refresh_from_db()
+        self.assertEqual(self.product.stock,3)
+        self.assertEqual(Order.objects.count(),0)

@@ -27,3 +27,6 @@ urlpatterns += [path('api/account/', accounts.session), path('api/account/regist
 
 from django.views.generic import TemplateView
 urlpatterns += [path('account/', TemplateView.as_view(template_name='account.html'))]
+
+from . import profile
+urlpatterns += [path('api/profile/',profile.profile),path('api/addresses/',profile.addresses),path('api/addresses/<int:pk>/',profile.addresses)]

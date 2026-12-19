@@ -9,6 +9,10 @@ A responsive Turkish-language bookstore storefront built with HTML, CSS and vani
 
 **Browser screenshots:** [Download the screenshot artifact from the successful run](https://github.com/cavusogluercument/e-commercesitedesign/actions/runs/50505685543).
 
+## Retail-inspired storefront
+
+Kitaplık uses an original blue-and-white visual identity inspired by modern book retailers. The storefront includes a rotating campaign banner with pause controls, popular books ranked by review count, category navigation, calculated discount badges, a maximum-price filter and detailed product dialogs.
+
 ## Features
 
 - Search by book title or author, category filtering and price/rating sorting.
@@ -26,6 +30,17 @@ python -m http.server 8000
 ```
 
 Open http://localhost:8000. An HTTP server is required to load the JSON catalog.
+
+## Browser testing
+
+```bash
+npm install --no-save playwright
+npx playwright install chromium
+# Start the local HTTP server in a separate terminal
+node tests/browser.cjs
+```
+
+Screenshots are generated in `screenshots/`. Current workflow artifacts are available under the Actions tab.
 
 ## Structure
 

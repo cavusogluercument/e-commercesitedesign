@@ -17,7 +17,7 @@ const fs = require('node:fs');
     await page.locator('.mega summary').click();
     await page.locator('.mega-panel [data-category="TECH"]').click();
     assert.equal(await page.locator('#category').inputValue(),'TECH');
-    assert.equal(await page.locator('.card').count(),1);
+    assert.equal(await page.locator('.card').count(),7);
     await page.locator('#max-price').fill('1');
     assert.equal(await page.locator('.card').count(),0);
     await page.locator('#max-price').fill('');

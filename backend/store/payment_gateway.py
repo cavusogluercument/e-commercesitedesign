@@ -37,3 +37,21 @@ class IyzicoSandbox:
         if not isinstance(token, str) or not token or len(token) > 512:
             raise GatewayError("Invalid checkout token")
         return self._decode(self.sdk.CheckoutForm().retrieve({"locale": "tr", "token": token}, self.options))
+
+
+def verify_payment_result(result, payment):
+    """Validate retrieved provider data before any payment state transition."""
+    from decimal import Decimal, InvalidOperation
+    try:
+        amount = Decimal(str(result["paidPrice"]))
+        price = Decimal(str(result["price"]))
+        return (result.get("status") == "success"
+                and result.get("paymentStatus") == "SUCCESS"
+                and result.get("currency") == payment.currency
+                and str(result.get("basketId")) == str(payment.order_id)
+                and result.get("conversationId") == str(payment.reference)
+                and bool(result.get("paymentId"))
+                and amount.is_finite() and price.is_finite()
+                and amount == price == payment.amount)
+    except (KeyError, InvalidOperation, TypeError, ValueError):
+        return False

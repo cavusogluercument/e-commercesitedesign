@@ -29,3 +29,18 @@ class OrderAdmin(admin.ModelAdmin):
         return False
     def has_delete_permission(self, request, obj=None):
         return False
+
+
+from .models import Payment
+@admin.register(Payment)
+class PaymentAdmin(admin.ModelAdmin):
+    list_display = ("reference", "order", "amount", "currency", "status", "created_at")
+    list_filter = ("status", "provider", "currency")
+    search_fields = ("reference", "provider_payment_id", "order__id")
+    readonly_fields = tuple(field.name for field in Payment._meta.fields)
+    def has_add_permission(self, request):
+        return False
+    def has_change_permission(self, request, obj=None):
+        return False
+    def has_delete_permission(self, request, obj=None):
+        return False

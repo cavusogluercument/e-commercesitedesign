@@ -52,3 +52,19 @@ class PaymentOwnershipTests(TestCase):
         first.save(update_fields=["status"])
         with self.assertRaises(PaymentConflict):
             reserve_payment(self.owner, self.order.pk)
+
+    def test_confirm_retrieved_payment(self):
+        from .payment_service import reserve_payment, confirm_retrieved_payment, PaymentConflict
+        payment, _ = reserve_payment(self.owner, self.order.pk)
+        result = dict(status="success", paymentStatus="SUCCESS", currency="TRY", basketId=str(self.order.pk), conversationId=str(payment.reference), paymentId="provider-confirmed", paidPrice="100.00", price="100.00")
+        with self.assertRaises(PaymentConflict):
+            confirm_retrieved_payment(payment.reference, dict(result, paidPrice="1.00"))
+        payment.refresh_from_db()
+        self.assertEqual(payment.status, Payment.Status.PENDING)
+        confirm_retrieved_payment(payment.reference, result)
+        confirm_retrieved_payment(payment.reference, result)
+        payment.refresh_from_db()
+        self.assertEqual(payment.status, Payment.Status.PAID)
+        self.assertEqual(payment.provider_payment_id, "provider-confirmed")
+        with self.assertRaises(PaymentConflict):
+            confirm_retrieved_payment(payment.reference, dict(result, paymentId="different"))

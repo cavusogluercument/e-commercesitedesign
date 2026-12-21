@@ -37,3 +37,18 @@ class PaymentOwnershipTests(TestCase):
         first.status = Payment.Status.FAILED
         first.save(update_fields=["status"])
         Payment.objects.create(order=self.order, amount=self.order.total)
+
+    def test_reserve_payment(self):
+        from .payment_service import reserve_payment, PaymentConflict
+        with self.assertRaises(PaymentConflict):
+            reserve_payment(self.other, self.order.pk)
+        first, created = reserve_payment(self.owner, self.order.pk)
+        self.assertTrue(created)
+        second, created = reserve_payment(self.owner, self.order.pk)
+        self.assertFalse(created)
+        self.assertEqual(first.pk, second.pk)
+        self.assertEqual(first.amount, self.order.total)
+        first.status = Payment.Status.PAID
+        first.save(update_fields=["status"])
+        with self.assertRaises(PaymentConflict):
+            reserve_payment(self.owner, self.order.pk)

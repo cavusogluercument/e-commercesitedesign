@@ -23,3 +23,23 @@ def reserve_payment(user, order_id):
     if payment.amount != order.total:
         raise PaymentConflict("Order amount changed")
     return payment, created
+
+
+@transaction.atomic
+def confirm_retrieved_payment(reference, result):
+    """Internal only: result must originate from the authenticated provider SDK."""
+    from .payment_gateway import verify_payment_result
+    payment = Payment.objects.select_for_update().filter(reference=reference).first()
+    if payment is None or not verify_payment_result(result, payment):
+        raise PaymentConflict("Payment verification failed")
+    provider_id = str(result["paymentId"])
+    if payment.status == Payment.Status.PAID:
+        if payment.provider_payment_id != provider_id:
+            raise PaymentConflict("Provider reference mismatch")
+        return payment
+    if payment.status != Payment.Status.PENDING:
+        raise PaymentConflict("Payment is not pending")
+    payment.provider_payment_id = provider_id
+    payment.status = Payment.Status.PAID
+    payment.save(update_fields=["provider_payment_id", "status", "updated_at"])
+    return payment

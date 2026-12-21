@@ -59,3 +59,6 @@ urlpatterns += [path("api/payments/status/", payment_status)]
 
 from .payments import order_payment_status
 urlpatterns += [path("api/orders/<int:order_id>/payment/", order_payment_status)]
+
+from .payments import sandbox_callback
+urlpatterns += [path("api/payments/iyzico/callback/", sandbox_callback)]

@@ -25,3 +25,21 @@ def order_payment_status(request, order_id):
     return JsonResponse({"order_id": order.pk, "amount": str(order.total),
                          "currency": "TRY", "payment_status": payment.status if payment else "not_started",
                          "checkout_enabled": False})
+
+
+from django.views.decorators.csrf import csrf_exempt
+from django.views.decorators.http import require_POST
+
+@csrf_exempt
+@require_POST
+def sandbox_callback(request):
+    from .payment_gateway import IyzicoSandbox, GatewayError
+    from .payment_service import retrieve_and_confirm, PaymentConflict
+    if not getattr(settings, "IYZICO_CALLBACK_ENABLED", False):
+        return JsonResponse({"error": "Sandbox callback disabled"}, status=503)
+    token = request.POST.get("token", "")
+    try:
+        retrieve_and_confirm(token, IyzicoSandbox())
+    except (GatewayError, PaymentConflict):
+        return JsonResponse({"error": "Payment could not be verified"}, status=400)
+    return JsonResponse({"verified": True})

@@ -51,6 +51,7 @@ class Payment(models.Model):
     currency = models.CharField(max_length=3, default="TRY")
     provider = models.CharField(max_length=20, default="iyzico")
     status = models.CharField(max_length=20, choices=Status.choices, default=Status.PENDING)
+    checkout_token_digest = models.CharField(max_length=64, null=True, blank=True, unique=True, editable=False)
     provider_payment_id = models.CharField(max_length=128, null=True, blank=True, unique=True)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)

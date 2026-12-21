@@ -55,4 +55,7 @@ class Payment(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
     class Meta:
-        constraints = [models.CheckConstraint(condition=models.Q(amount__gt=0), name="payment_positive_amount")]
+        constraints = [
+            models.CheckConstraint(condition=models.Q(amount__gt=0), name="payment_positive_amount"),
+            models.UniqueConstraint(fields=["order"], condition=models.Q(status__in=["pending", "paid"]), name="one_active_payment_per_order"),
+        ]

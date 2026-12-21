@@ -22,7 +22,7 @@ class PaymentOwnershipTests(TestCase):
     def setUp(self):
         self.owner = get_user_model().objects.create_user(username="payment-owner")
         self.other = get_user_model().objects.create_user(username="payment-other")
-        self.order = Order.objects.create(user=self.owner, total=Decimal("100.00"), delivery_address={})
+        self.order = Order.objects.create(user=self.owner, total=Decimal("100.00"), delivery_address={}, payment_mode="sandbox")
         self.url = f"/api/orders/{self.order.pk}/payment/"
     def test_ownership(self):
         self.assertEqual(self.client.get(self.url).status_code, 401)
@@ -92,3 +92,10 @@ class PaymentOwnershipTests(TestCase):
         with override_settings(IYZICO_CALLBACK_ENABLED=False):
             self.assertEqual(self.client.post("/api/payments/iyzico/callback/", {"token": "test"}).status_code, 503)
         self.assertEqual(self.client.get("/api/payments/iyzico/callback/").status_code, 405)
+
+    def test_demo_order_cannot_be_charged(self):
+        from .payment_service import reserve_payment, PaymentConflict
+        self.order.payment_mode = "demo"
+        self.order.save(update_fields=["payment_mode"])
+        with self.assertRaises(PaymentConflict):
+            reserve_payment(self.owner, self.order.pk)

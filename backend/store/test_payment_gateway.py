@@ -68,3 +68,21 @@ class PaymentOwnershipTests(TestCase):
         self.assertEqual(payment.provider_payment_id, "provider-confirmed")
         with self.assertRaises(PaymentConflict):
             confirm_retrieved_payment(payment.reference, dict(result, paymentId="different"))
+
+    def test_checkout_token_binding(self):
+        from unittest.mock import Mock
+        from .payment_service import reserve_payment, bind_checkout_token, retrieve_and_confirm, PaymentConflict
+        payment, _ = reserve_payment(self.owner, self.order.pk)
+        bind_checkout_token(payment.reference, "sandbox-token")
+        payment.refresh_from_db()
+        self.assertNotEqual(payment.checkout_token_digest, "sandbox-token")
+        self.assertEqual(len(payment.checkout_token_digest), 64)
+        with self.assertRaises(PaymentConflict):
+            bind_checkout_token(payment.reference, "replacement")
+        gateway = Mock()
+        with self.assertRaises(PaymentConflict):
+            retrieve_and_confirm("unknown-token", gateway)
+        gateway.retrieve.assert_not_called()
+        gateway.retrieve.return_value = dict(status="success", paymentStatus="SUCCESS", currency="TRY", basketId=str(self.order.pk), conversationId=str(payment.reference), paymentId="token-confirmed", paidPrice="100.00", price="100.00")
+        self.assertEqual(retrieve_and_confirm("sandbox-token", gateway).status, Payment.Status.PAID)
+        gateway.retrieve.assert_called_once_with("sandbox-token")

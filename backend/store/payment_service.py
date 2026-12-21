@@ -12,7 +12,7 @@ def reserve_payment(user, order_id):
     order = Order.objects.select_for_update().filter(pk=order_id, user=user).first()
     if order is None:
         raise PaymentConflict("Order not found")
-    if order.status != "pending" or order.total <= 0:
+    if order.payment_mode != "sandbox" or order.status != "pending" or order.total <= 0:
         raise PaymentConflict("Order is not payable")
     if Payment.objects.filter(order=order, status__in=[Payment.Status.PAID, Payment.Status.REFUNDED]).exists():
         raise PaymentConflict("Order already processed")

@@ -43,3 +43,28 @@ def confirm_retrieved_payment(reference, result):
     payment.status = Payment.Status.PAID
     payment.save(update_fields=["provider_payment_id", "status", "updated_at"])
     return payment
+
+
+import hashlib
+
+def token_digest(token):
+    if not isinstance(token, str) or not token or len(token) > 512:
+        raise PaymentConflict("Invalid checkout token")
+    return hashlib.sha256(token.encode("utf-8")).hexdigest()
+
+@transaction.atomic
+def bind_checkout_token(reference, token):
+    payment = Payment.objects.select_for_update().get(reference=reference)
+    digest = token_digest(token)
+    if payment.status != Payment.Status.PENDING or (payment.checkout_token_digest and payment.checkout_token_digest != digest):
+        raise PaymentConflict("Cannot replace checkout token")
+    payment.checkout_token_digest = digest
+    payment.save(update_fields=["checkout_token_digest", "updated_at"])
+    return payment
+
+def retrieve_and_confirm(token, gateway):
+    payment = Payment.objects.filter(checkout_token_digest=token_digest(token)).first()
+    if payment is None:
+        raise PaymentConflict("Unknown checkout token")
+    result = gateway.retrieve(token)
+    return confirm_retrieved_payment(payment.reference, result)

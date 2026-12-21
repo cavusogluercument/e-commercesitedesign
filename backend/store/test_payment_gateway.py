@@ -11,3 +11,29 @@ class PaymentVerificationTests(SimpleTestCase):
         for key, value in [("paidPrice","99"),("price","NaN"),("currency","USD"),("basketId","13"),("conversationId","other"),("paymentId",""),("paymentStatus","FAILURE"),("status","failure")]:
             with self.subTest(key=key):
                 self.assertFalse(verify_payment_result(dict(result, **{key:value}), payment))
+
+
+from django.contrib.auth import get_user_model
+from django.db import IntegrityError, transaction
+from django.test import TestCase
+from .models import Order, Payment
+
+class PaymentOwnershipTests(TestCase):
+    def setUp(self):
+        self.owner = get_user_model().objects.create_user(username="payment-owner")
+        self.other = get_user_model().objects.create_user(username="payment-other")
+        self.order = Order.objects.create(user=self.owner, total=Decimal("100.00"), delivery_address={})
+        self.url = f"/api/orders/{self.order.pk}/payment/"
+    def test_ownership(self):
+        self.assertEqual(self.client.get(self.url).status_code, 401)
+        self.client.force_login(self.other)
+        self.assertEqual(self.client.get(self.url).status_code, 404)
+        self.client.force_login(self.owner)
+        self.assertEqual(self.client.get(self.url).json()["payment_status"], "not_started")
+    def test_unique_active_payment(self):
+        first = Payment.objects.create(order=self.order, amount=self.order.total)
+        with self.assertRaises(IntegrityError), transaction.atomic():
+            Payment.objects.create(order=self.order, amount=self.order.total)
+        first.status = Payment.Status.FAILED
+        first.save(update_fields=["status"])
+        Payment.objects.create(order=self.order, amount=self.order.total)

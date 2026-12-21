@@ -86,3 +86,9 @@ class PaymentOwnershipTests(TestCase):
         gateway.retrieve.return_value = dict(status="success", paymentStatus="SUCCESS", currency="TRY", basketId=str(self.order.pk), conversationId=str(payment.reference), paymentId="token-confirmed", paidPrice="100.00", price="100.00")
         self.assertEqual(retrieve_and_confirm("sandbox-token", gateway).status, Payment.Status.PAID)
         gateway.retrieve.assert_called_once_with("sandbox-token")
+
+    def test_callback_disabled(self):
+        from django.test import override_settings
+        with override_settings(IYZICO_CALLBACK_ENABLED=False):
+            self.assertEqual(self.client.post("/api/payments/iyzico/callback/", {"token": "test"}).status_code, 503)
+        self.assertEqual(self.client.get("/api/payments/iyzico/callback/").status_code, 405)

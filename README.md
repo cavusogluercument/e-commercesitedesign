@@ -86,3 +86,8 @@ Educational demonstration only. No real payments, shipping or production deploym
 
 ## Author
 [Ercüment Çavuşoğlu](https://github.com/cavusogluercument)
+
+
+## Payment integration status
+
+The storefront is a demo, not a production payment service. The backend contains an experimental iyzico sandbox adapter, payment records, ownership checks, token hashing, provider-result verification, and a disabled-by-default callback. No customer-facing provider checkout is enabled. Existing orders remain demo orders. Never supply live payment credentials. Provider checkout initialization, reservation expiry and stock recovery, refunds, committed migrations, and end-to-end sandbox verification are release blockers for payment activation. See [ROADMAP.md](ROADMAP.md) for future work.
